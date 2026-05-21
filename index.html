@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Igor · Base de Conhecimento Infra</title>
+
+<!-- PWA & App Meta -->
+<meta name="theme-color" content="#050810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Infra N2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Base de conhecimento de infraestrutura — Igor Rafhael · 2Com Consulting">
+
+<!-- Favicon SVG inline via data URI -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050810'/%3E%3Crect x='2' y='2' width='60' height='60' rx='13' fill='none' stroke='%2300d4ff' stroke-width='1.5' opacity='0.6'/%3E%3Ctext x='32' y='24' font-family='monospace' font-size='9' fill='%2300ff88' text-anchor='middle' opacity='0.7'%3E2COM%3C/text%3E%3Ctext x='32' y='40' font-family='monospace' font-size='18' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3EN2%3C/text%3E%3Ctext x='32' y='54' font-family='monospace' font-size='7' fill='%2300ff88' text-anchor='middle' opacity='0.6'%3EINFRA%3C/text%3E%3Ccircle cx='12' cy='12' r='2' fill='%2300ff88' opacity='0.5'/%3E%3Ccircle cx='52' cy='12' r='2' fill='%2300d4ff' opacity='0.5'/%3E%3Ccircle cx='12' cy='52' r='2' fill='%2300d4ff' opacity='0.5'/%3E%3Ccircle cx='52' cy='52' r='2' fill='%2300ff88' opacity='0.5'/%3E%3C/svg%3E">
+
+<!-- Apple Touch Icon (tela inicial iPhone/iPad) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23050810'/%3E%3Crect x='6' y='6' width='168' height='168' rx='36' fill='none' stroke='%2300d4ff' stroke-width='3' opacity='0.5'/%3E%3Crect x='18' y='18' width='144' height='144' rx='28' fill='%230c1225'/%3E%3Ctext x='90' y='62' font-family='monospace' font-size='22' fill='%2300ff88' text-anchor='middle' opacity='0.8'%3E2COM%3C/text%3E%3Ctext x='90' y='118' font-family='monospace' font-size='58' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3EN2%3C/text%3E%3Ctext x='90' y='150' font-family='monospace' font-size='18' fill='%2300ff88' text-anchor='middle' opacity='0.7'%3EINFRA%3C/text%3E%3Ccircle cx='36' cy='36' r='5' fill='%2300ff88' opacity='0.4'/%3E%3Ccircle cx='144' cy='36' r='5' fill='%2300d4ff' opacity='0.4'/%3E%3Ccircle cx='36' cy='144' r='5' fill='%2300d4ff' opacity='0.4'/%3E%3Ccircle cx='144' cy='144' r='5' fill='%2300ff88' opacity='0.4'/%3E%3C/svg%3E">
+
+<!-- PWA Manifest inline -->
+<script>
+const manifest = {
+  name: "Igor · Base de Conhecimento Infra",
+  short_name: "Infra N2",
+  description: "Base de conhecimento de infraestrutura — 2Com Consulting",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#050810",
+  theme_color: "#050810",
+  orientation: "any",
+  icons: [
+    {
+      src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23050810'/%3E%3Crect x='6' y='6' width='180' height='180' rx='40' fill='none' stroke='%2300d4ff' stroke-width='3' opacity='0.5'/%3E%3Crect x='18' y='18' width='156' height='156' rx='30' fill='%230c1225'/%3E%3Ctext x='96' y='66' font-family='monospace' font-size='24' fill='%2300ff88' text-anchor='middle' opacity='0.8'%3E2COM%3C/text%3E%3Ctext x='96' y='126' font-family='monospace' font-size='62' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3EN2%3C/text%3E%3Ctext x='96' y='160' font-family='monospace' font-size='20' fill='%2300ff88' text-anchor='middle' opacity='0.7'%3EINFRA%3C/text%3E%3C/svg%3E",
+      sizes: "192x192",
+      type: "image/svg+xml",
+      purpose: "any maskable"
+    }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+const manifestURL = URL.createObjectURL(blob);
+document.addEventListener('DOMContentLoaded', () => {
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+});
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --bg: #050810;
+  --bg2: #080d1a;
+  --bg3: #0c1225;
+  --border: #0f2040;
+  --neon-blue: #00d4ff;
+  --neon-green: #00ff88;
+  --neon-orange: #ff6b00;
+  --neon-pink: #ff0080;
+  --neon-yellow: #ffe600;
+  --neon-purple: #b400ff;
+  --text: #c8d8f0;
+  --muted: #3a5070;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Exo 2', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* scanline effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--neon-blue);
+  padding: 1.5rem 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 0 30px rgba(0,212,255,0.1);
+}
+
+.hdr-logo {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--neon-green);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+  animation: blink 3s infinite;
+}
+
+@keyframes blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.3; }
+}
+
+.hdr-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 20px var(--neon-blue);
+  letter-spacing: 0.05em;
+}
+
+.hdr-title span { color: var(--neon-blue); }
+
+.hdr-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.search-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 12px 9px 36px;
+  color: var(--neon-green);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s;
+  caret-color: var(--neon-green);
+}
+
+.search-wrap input:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 15px rgba(0,212,255,0.2);
+}
+
+.search-wrap input::placeholder { color: var(--muted); }
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--neon-blue);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+  gap: 0;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: 10px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--neon-blue); border-bottom-color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+/* ── CONTENT ── */
+.content {
+  padding: 1.25rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 2rem; }
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ── CONCEPT CARD ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.card:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px rgba(0,212,255,0.08); }
+.card.open { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0,212,255,0.12); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.card-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.card-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.03em;
+}
+
+.card-anchor {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+  flex-shrink: 0;
+  letter-spacing: 0.06em;
+}
+
+.anchor-blue { color: var(--neon-blue); border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.05); }
+.anchor-green { color: var(--neon-green); border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.05); }
+.anchor-orange { color: var(--neon-orange); border-color: rgba(255,107,0,0.3); background: rgba(255,107,0,0.05); }
+.anchor-pink { color: var(--neon-pink); border-color: rgba(255,0,128,0.3); background: rgba(255,0,128,0.05); }
+.anchor-yellow { color: var(--neon-yellow); border-color: rgba(255,230,0,0.3); background: rgba(255,230,0,0.05); }
+.anchor-purple { color: var(--neon-purple); border-color: rgba(180,0,255,0.3); background: rgba(180,0,255,0.05); }
+
+.chevron {
+  color: var(--muted);
+  font-size: 10px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+.card.open .chevron { transform: rotate(180deg); color: var(--neon-blue); }
+
+/* ── CARD BODY ── */
+.card-body {
+  display: none;
+  padding: 0 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.card.open .card-body { display: block; }
+
+.anchor-box {
+  margin: 12px 0 10px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border-left: 3px solid;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+}
+.anchor-blue-box { background: rgba(0,212,255,0.05); border-color: var(--neon-blue); color: #88d8f0; }
+.anchor-green-box { background: rgba(0,255,136,0.05); border-color: var(--neon-green); color: #80e8b0; }
+.anchor-orange-box { background: rgba(255,107,0,0.05); border-color: var(--neon-orange); color: #e8b880; }
+.anchor-pink-box { background: rgba(255,0,128,0.05); border-color: var(--neon-pink); color: #e880b0; }
+.anchor-yellow-box { background: rgba(255,230,0,0.05); border-color: var(--neon-yellow); color: #e8d880; }
+.anchor-purple-box { background: rgba(180,0,255,0.05); border-color: var(--neon-purple); color: #c880e8; }
+
+.body-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.cmd-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+
+.code-block {
+  background: #020408;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--neon-green);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  color: var(--neon-green);
+  overflow-x: auto;
+  text-shadow: 0 0 8px rgba(0,255,136,0.3);
+}
+
+.code-block .comment { color: #1a3a2a; text-shadow: none; }
+.code-block .highlight { color: var(--neon-blue); text-shadow: 0 0 8px rgba(0,212,255,0.4); }
+.code-block .warn { color: var(--neon-orange); text-shadow: 0 0 8px rgba(255,107,0,0.4); }
+
+.alert {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  font-family: var(--font-mono);
+}
+.alert-red { background: rgba(255,0,80,0.07); border-left: 3px solid var(--neon-pink); color: #e88080; }
+.alert-orange { background: rgba(255,107,0,0.07); border-left: 3px solid var(--neon-orange); color: #e8b880; }
+.alert-blue { background: rgba(0,212,255,0.07); border-left: 3px solid var(--neon-blue); color: #88c8e0; }
+.alert-green { background: rgba(0,255,136,0.07); border-left: 3px solid var(--neon-green); color: #80d8a0; }
+
+/* ── QUIZ ── */
+.quiz-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.quiz-q {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neon-yellow);
+  margin-bottom: 12px;
+  text-shadow: 0 0 10px rgba(255,230,0,0.3);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quiz-opt {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.quiz-opt:hover:not(.answered) { border-color: var(--neon-blue); color: var(--neon-blue); }
+.quiz-opt.correct { background: rgba(0,255,136,0.1); border-color: var(--neon-green); color: var(--neon-green); text-shadow: 0 0 8px rgba(0,255,136,0.4); }
+.quiz-opt.wrong { background: rgba(255,0,80,0.1); border-color: var(--neon-pink); color: var(--neon-pink); }
+
+.quiz-feedback {
+  display: none;
+  margin-top: 10px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.feedback-correct { background: rgba(0,255,136,0.07); border-left: 3px solid var(--neon-green); color: #80e8a8; }
+.feedback-wrong { background: rgba(255,0,80,0.07); border-left: 3px solid var(--neon-pink); color: #e88080; }
+
+/* ── CHECKLIST ── */
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: 12px;
+}
+.chk-item:hover { background: rgba(0,212,255,0.04); }
+.chk-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s;
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+.chk-item.done .chk-box { background: var(--neon-green); border-color: var(--neon-green); color: #000; box-shadow: 0 0 8px rgba(0,255,136,0.4); }
+.chk-item.done .chk-text { text-decoration: line-through; color: var(--muted); }
+
+/* ── SCROLL TOP ── */
+#scrolltop {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 40px;
+  height: 40px;
+  background: var(--bg2);
+  border: 1px solid var(--neon-blue);
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--neon-blue);
+  z-index: 300;
+  box-shadow: 0 0 15px rgba(0,212,255,0.3);
+}
+#scrolltop.show { display: flex; }
+
+.empty { text-align: center; padding: 4rem 1rem; color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* ── PROGRESS ── */
+.progress-bar-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); flex: 1; }
+.progress-track { width: 100px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--neon-green); border-radius: 2px; transition: width 0.4s; box-shadow: 0 0 6px var(--neon-green); }
+.progress-pct { font-family: var(--font-mono); font-size: 11px; color: var(--neon-green); min-width: 32px; text-align: right; text-shadow: 0 0 8px rgba(0,255,136,0.4); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-logo" style="display:flex;align-items:center;justify-content:space-between;"><span>▶ 2COM CONSULTING · INFRA N2 · IGOR RAFHAEL</span><button id="installBtn" onclick="installApp()" style="display:none;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.4);border-radius:4px;color:var(--neon-blue);font-family:var(--font-mono);font-size:9px;padding:3px 10px;cursor:pointer;letter-spacing:0.08em;">⬇ INSTALAR APP</button></div>
+  <div class="hdr-title">BASE DE <span>CONHECIMENTO</span></div>
+  <div class="hdr-sub">linux · lvm · samba · pfsense · oracle · atendimento</div>
+  <div class="search-wrap">
+    <span class="search-icon">_</span>
+    <input type="text" id="search" placeholder="buscar conceito, comando, âncora..." oninput="render()">
+  </div>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="content" id="content"></div>
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+const DATA = {
+  lvm: {
+    label: "💾 LVM",
+    sections: [
+      {
+        title: "⚡ Hierarquia Mental — Os 5 Passos",
+        cards: [
+          {
+            icon: "🏗️",
+            title: "A Hierarquia LVM — Terreno ao Prédio",
+            anchor: "CONSTRUÇÃO", anchorClass: "anchor-blue",
+            anchorMental: "Pensa numa construtora. Terreno → Cartório → Fazenda → Lote → Prédio. Nunca pula etapa.",
+            anchorClass2: "anchor-blue-box",
+            body: "O LVM abstrai discos físicos em camadas lógicas. Você nunca ataca o disco diretamente — segue a hierarquia sempre.",
+            cmds: `<span class="comment"># PASSO 1: Disco físico existe (/dev/sdb)</span>
+<span class="comment"># PASSO 2: "Carimba" o disco no ecossistema LVM</span>
+<span class="highlight">pvcreate /dev/sdb</span>
+
+<span class="comment"># PASSO 3: Joga o disco numa "piscina" (Volume Group)</span>
+<span class="highlight">vgcreate db /dev/sdb</span>        <span class="comment"># cria novo VG</span>
+<span class="highlight">vgextend ol_servidor /dev/sdb</span> <span class="comment"># adiciona a VG existente</span>
+
+<span class="comment"># PASSO 4: Recorta uma "fatia" da piscina (Logical Volume)</span>
+<span class="highlight">lvcreate -L 5G -n u01 db</span>     <span class="comment"># tamanho fixo</span>
+<span class="highlight">lvcreate -l +100%FREE -n root db</span> <span class="comment"># usa tudo</span>
+<span class="highlight">lvextend -l +100%FREE /dev/mapper/ol_servidor-root</span>
+
+<span class="comment"># PASSO 5: Formata e monta</span>
+<span class="highlight">mkfs.xfs /dev/mapper/db-u01</span>
+<span class="highlight">xfs_growfs /</span>                  <span class="comment"># expande XFS existente</span>`,
+            alert: { type: "alert-blue", text: "pv → vg → lv → mkfs. Essa ordem nunca muda. Se travar, pergunta: em qual passo estou?" }
+          },
+          {
+            icon: "🔍",
+            title: "Rescan SCSI — Disco Novo Sem Reiniciar",
+            anchor: "ZERO DOWNTIME", anchorClass: "anchor-green",
+            anchorMental: "Em produção reiniciar = cliente parado = nota fiscal que não sai = dinheiro perdido. O rescan existe para isso não acontecer.",
+            anchorClass2: "anchor-green-box",
+            body: "Quando você adiciona um disco com o servidor ligado, o Linux não o enxerga automaticamente. O rescan força o kernel a descobrir o hardware.",
+            cmds: `<span class="comment"># Varre todos os barramentos SCSI de uma vez</span>
+<span class="highlight">for host in /sys/class/scsi_host/host*; do echo "- - -" > $host/scan; done</span>
+
+<span class="comment"># Confirma que o disco apareceu</span>
+<span class="highlight">lsblk</span>
+<span class="comment"># Vai aparecer como /dev/sdb, /dev/sdc etc</span>`,
+            alert: { type: "alert-green", text: "Sempre rode lsblk depois para confirmar que o disco foi reconhecido antes de prosseguir." }
+          }
+        ]
+      },
+      {
+        title: "☠️ A Armadilha do fstab",
+        cards: [
+          {
+            icon: "⚠️",
+            title: "fstab — Edite Errado, Servidor Não Sobe Mais",
+            anchor: "RISCO CRÍTICO", anchorClass: "anchor-pink",
+            anchorMental: "O fstab é a lista de compras do boot. Se tiver item errado, o servidor entra em pânico e não liga mais. A proteção é o mount -a.",
+            anchorClass2: "anchor-pink-box",
+            body: "O /etc/fstab diz ao Linux quais discos montar ao ligar. Um erro aqui causa Kernel Panic no próximo reboot.",
+            cmds: `<span class="comment"># Adicionar montagem permanente do u01</span>
+echo "/dev/mapper/db-u01 /u01 xfs defaults 0 0" >> /etc/fstab
+
+<span class="comment"># PROTEÇÃO OBRIGATÓRIA — sempre rodar depois de editar fstab</span>
+<span class="highlight">mount -a</span>
+<span class="comment"># Se não aparecer nada na tela = você está seguro
+# Se aparecer erro = corrija AGORA, antes do reboot</span>
+
+<span class="comment"># Verificar resultado</span>
+<span class="highlight">df -h</span>`,
+            alert: { type: "alert-red", text: "⚠️ REGRA SEM EXCEÇÃO: editou fstab → rodou mount -a. Sempre. Sem exceção. Um erro aqui derruba servidor de produção." }
+          }
+        ]
+      }
+    ]
+  },
+
+  permissoes: {
+    label: "🔐 Permissões",
+    sections: [
+      {
+        title: "🔢 A Matemática do chmod",
+        cards: [
+          {
+            icon: "🔢",
+            title: "chmod — Leitura 4, Escrita 2, Execução 1",
+            anchor: "MATEMÁTICA", anchorClass: "anchor-yellow",
+            anchorMental: "Leitura 4, Escrita 2, Execução 1. Soma o que você quer dar. 7 = tudo. 5 = lê mas não mexe. 775 = dono e grupo têm tudo, mundo só lê.",
+            anchorClass2: "anchor-yellow-box",
+            body: "Linux divide acessos em Dono (Owner), Grupo (Group) e Outros (Others). Cada um recebe uma soma de permissões.",
+            cmds: `<span class="comment"># 775 — padrão para diretórios de ERP e banco</span>
+<span class="highlight">chmod 775 /db -R</span>
+<span class="comment"># 7 = Dono: 4+2+1 = lê, escreve, executa (tudo)
+# 7 = Grupo: 4+2+1 = lê, escreve, executa (tudo)  
+# 5 = Outros: 4+1 = só lê e executa (não pode apagar)</span>
+
+<span class="comment"># 600 — arquivos secretos (chaves SSH)</span>
+<span class="highlight">chmod 600 ~/.ssh/id_rsa</span>
+<span class="comment"># Só dono lê e escreve. Ninguém mais vê.</span>
+
+<span class="comment"># Tornar script executável</span>
+<span class="highlight">chmod +x script.sh</span>`,
+            alert: { type: "alert-blue", text: "Nunca use 777 em produção pra 'resolver rápido'. Isso abre o diretório pra qualquer um escrever e deletar." }
+          },
+          {
+            icon: "👑",
+            title: "chown -R — Mudar Dono de Tudo de Uma Vez",
+            anchor: "RECURSIVO", anchorClass: "anchor-blue",
+            anchorMental: "O -R é o poder. Sem ele, você muda só a pasta. Com ele, muda a pasta E tudo que está dentro — milhares de arquivos de uma vez.",
+            anchorClass2: "anchor-blue-box",
+            body: "chown define quem é o dono e qual grupo controla um arquivo ou diretório.",
+            cmds: `<span class="comment"># Oracle precisa ser dono do /db e /u01</span>
+<span class="highlight">chown oracle:oinstall /db -R</span>
+<span class="highlight">chown oracle:oinstall /u01 -R</span>
+<span class="comment"># oracle = usuário dono
+# oinstall = grupo Oracle Installation
+# -R = aplica em TUDO dentro da pasta</span>
+
+<span class="comment"># Serviço web (nginx/apache)</span>
+<span class="highlight">chown -R www-data:www-data /var/www/html</span>
+
+<span class="comment"># Verificar quem é dono</span>
+<span class="highlight">ls -la /db</span>`,
+            alert: { type: "alert-orange", text: "Erros 403 em serviços web quase sempre se resolvem com chown www-data. Erros de banco Oracle com chown oracle:oinstall." }
+          }
+        ]
+      }
+    ]
+  },
+
+  samba: {
+    label: "🗂️ Samba",
+    sections: [
+      {
+        title: "👥 As 3 Personas do WinThor",
+        cards: [
+          {
+            icon: "👤",
+            title: "As 3 Paths — Usuário, TI e Robô CCW",
+            anchor: "3 PERSONAS", anchorClass: "anchor-purple",
+            anchorMental: "Três tipos de pessoa acessam o servidor WinThor. Usuário comum: só lê. TI: lê e escreve com senha. Robô CCW: escreve mas só de um IP específico.",
+            anchorClass2: "anchor-purple-box",
+            body: "O smb.conf tem 3 compartilhamentos com propósitos distintos. Entender as personas elimina qualquer dúvida sobre a configuração.",
+            cmds: `<span class="comment"># [winthor] — Usuário comum, só leitura, sem senha</span>
+[winthor]
+path = /sistema
+<span class="highlight">read only = yes</span>
+public = yes
+guest ok = yes
+
+<span class="comment"># [adm] — TI, leitura e escrita, COM credencial</span>
+[adm]
+path = /sistema
+<span class="highlight">writable = yes</span>
+<span class="highlight">valid users = admwinthor</span>
+
+<span class="comment"># [ccw] — Robô de atualização, só de um IP</span>
+[ccw]
+path = /sistema
+writable = yes
+<span class="highlight">hosts deny = ALL</span>
+<span class="highlight">hosts allow = 192.168.111.</span>
+<span class="comment"># IP do agente CCW — confirmar com DBA</span>`,
+            alert: { type: "alert-orange", text: "O IP no hosts allow do [ccw] é o IP da máquina onde está instalado o agente CCW do cliente. Confirmar com o DBA antes de configurar." }
+          },
+          {
+            icon: "🔑",
+            title: "Samba tem Banco de Senhas Próprio",
+            anchor: "TDBSAM", anchorClass: "anchor-green",
+            anchorMental: "Linux tem uma caixa de senhas. Samba tem outra. Você precisa registrar o usuário nas DUAS ou o login vai falhar.",
+            anchorClass2: "anchor-green-box",
+            body: "Por segurança, o Samba não usa as senhas do /etc/shadow. Ele tem o próprio banco (tdbsam).",
+            cmds: `<span class="comment"># 1. Criar usuário no Linux</span>
+<span class="highlight">adduser admwinthor</span>
+<span class="highlight">passwd admwinthor</span>      <span class="comment"># senha: admwint</span>
+
+<span class="comment"># 2. Registrar no banco do Samba</span>
+<span class="highlight">smbpasswd -a admwinthor</span>  <span class="comment"># add</span>
+<span class="highlight">smbpasswd -e admwinthor</span>  <span class="comment"># enable</span>
+
+<span class="comment"># Usuário nobody (acesso sem senha para leitura pública)</span>
+<span class="highlight">smbpasswd -a nobody</span>
+<span class="highlight">smbpasswd -e nobody</span>
+<span class="highlight">smbpasswd -n nobody</span>     <span class="comment"># no password</span>
+
+<span class="comment"># Iniciar e habilitar serviços</span>
+<span class="highlight">systemctl start smb && systemctl enable smb</span>
+<span class="highlight">systemctl start nmb && systemctl enable nmb</span>`,
+            alert: { type: "alert-blue", text: "Se criar só no Linux sem o smbpasswd, o usuário não consegue conectar. Sempre os dois passos." }
+          },
+          {
+            icon: "📝",
+            title: "Vim — Colagem Sem Corrompimento",
+            anchor: "SET PASTE", anchorClass: "anchor-orange",
+            anchorMental: "O vim é como um editor que tenta te 'ajudar' identando tudo que você cola. O :set paste desliga essa 'ajuda' e deixa você colar sem bagunça.",
+            anchorClass2: "anchor-orange-box",
+            body: "Ao colar texto extenso no vim via SSH, o autoindent corrompe a sintaxe. Sempre ativar o modo paste antes.",
+            cmds: `<span class="comment"># Sequência correta para colar no vim</span>
+<span class="warn">ESC</span> (duas vezes para garantir)
+<span class="highlight">:set paste</span>  → Enter
+<span class="highlight">i</span>           → entra no modo INSERT (paste)
+<span class="warn">COLAR</span> o conteúdo
+<span class="highlight">ESC</span>
+<span class="highlight">:wq</span>         → salva e sai
+
+<span class="comment"># Comandos essenciais do vim</span>
+<span class="highlight">i</span>    → inserir
+<span class="highlight">ESC</span>  → sair do modo inserção
+<span class="highlight">:wq</span>  → salvar e sair
+<span class="highlight">:q!</span>  → sair SEM salvar`,
+            alert: { type: "alert-red", text: "⚠️ Nunca cole no vim sem :set paste primeiro. smb.conf, fstab, qualquer arquivo de config pode ser corrompido." }
+          }
+        ]
+      }
+    ]
+  },
+
+  pfsense: {
+    label: "🔥 pfSense",
+    sections: [
+      {
+        title: "🔑 VPN — Mais Frequente no Dia a Dia",
+        cards: [
+          {
+            icon: "🌐",
+            title: "OpenVPN Remote Access — Usuário Remoto",
+            anchor: "MAIS COMUM", anchorClass: "anchor-blue",
+            anchorMental: "Cliente quer trabalhar de casa. Você cria o túnel, exporta o arquivo .ovpn, ele instala no computador dele e conecta. Simples assim.",
+            anchorClass2: "anchor-blue-box",
+            body: "OpenVPN Remote Access é o chamado mais frequente de VPN. Permite que um usuário acesse a rede do cliente de qualquer lugar.",
+            cmds: `VPN > OpenVPN > Wizards
+
+Protocol: UDP on IPv4
+Interface: WAN
+Port: 1194
+TLS Authentication: Yes
+Tunnel Network: 10.8.0.0/24
+Local Network: (rede LAN do cliente)
+Concurrent Connections: 50
+
+<span class="comment"># Exportar perfil para o usuário</span>
+System > Package Manager > openvpn-client-export
+<span class="highlight">→ exportar como .ovpn para Windows</span>`,
+            alert: { type: "alert-blue", text: "Sempre teste a VPN antes de fechar o chamado. Peça pro cliente conectar e pingar um IP interno." }
+          },
+          {
+            icon: "🔗",
+            title: "IPsec Site-to-Site — Entre Unidades",
+            anchor: "FASE 1 E 2", anchorClass: "anchor-orange",
+            anchorMental: "Fase 1 é o aperto de mão (autenticação). Fase 2 é o túnel de dados. Os dois lados PRECISAM ser idênticos. 90% das falhas é diferença entre os lados.",
+            anchorClass2: "anchor-orange-box",
+            body: "IPsec conecta duas redes permanentemente. Usado para filiais ou parceiros que precisam comunicação constante.",
+            cmds: `<span class="comment"># FASE 1 — Autenticação (deve ser IGUAL nos dois lados)</span>
+Key Exchange: IKEv2
+Auth: Mutual PSK
+Pre-Shared Key: (mínimo 32 chars, igual nos dois)
+Encryption: AES 256
+Hash: SHA256
+DH Group: 14
+
+<span class="comment"># FASE 2 — Túnel de dados (deve ser IGUAL nos dois lados)</span>
+Protocol: ESP
+Encryption: AES 256
+Hash: SHA256
+Local Network: 192.168.1.0/24
+Remote Network: 10.0.0.0/24`,
+            alert: { type: "alert-red", text: "⚠️ Se a VPN não sobe: compare Fase 1 e Fase 2 dos DOIS lados linha a linha. PSK diferente é a causa #1." }
+          }
+        ]
+      },
+      {
+        title: "🛡️ Regras de Firewall",
+        cards: [
+          {
+            icon: "📋",
+            title: "Regras — A Ordem Importa (Cima pra Baixo)",
+            anchor: "PRIMEIRA MATCH", anchorClass: "anchor-yellow",
+            anchorMental: "pfSense lê as regras como uma lista de cima pra baixo. A primeira que casar com o pacote é aplicada. Se bloqueio está abaixo da liberação, o bloqueio nunca roda.",
+            anchorClass2: "anchor-yellow-box",
+            body: "O pfSense avalia regras de cima para baixo. A primeira regra que casar com o tráfego é a que vale.",
+            cmds: `<span class="comment"># Firewall > Rules > LAN > Add</span>
+
+<span class="comment"># Para LIBERAR:</span>
+Action: <span class="highlight">Pass</span>
+Source: LAN net (ou IP específico)
+Destination: any (ou IP:porta)
+Description: (obrigatório, seja específico)
+
+<span class="comment"># Para BLOQUEAR:</span>
+Action: <span class="highlight">Block</span>
+<span class="warn">→ colocar ACIMA das regras de liberação</span>
+
+<span class="comment"># Salvar → Apply Changes (obrigatório)</span>`,
+            alert: { type: "alert-orange", text: "SEMPRE adicione descrição nas regras. Em 6 meses você não vai lembrar por que criou aquela regra." }
+          },
+          {
+            icon: "↪️",
+            title: "NAT Port Forward — Expor Servidor Interno",
+            anchor: "REDIRECIONAMENTO", anchorClass: "anchor-green",
+            anchorMental: "Cliente quer acessar câmera, RDP ou sistema de casa. Você pega a porta de fora e redireciona para o servidor de dentro. pfSense cria a regra de firewall automaticamente.",
+            anchorClass2: "anchor-green-box",
+            body: "Usado para expor serviços internos para a internet — câmeras, RDP, sistemas web.",
+            cmds: `Firewall > NAT > Port Forward > Add
+
+Interface: WAN
+Protocol: TCP
+Destination: WAN address
+Destination port: <span class="highlight">8443</span>  (porta externa)
+Redirect target IP: <span class="highlight">192.168.1.100</span>  (servidor interno)
+Redirect target port: <span class="highlight">443</span>  (porta interna)
+Description: "RDP servidor-prod via 8443"
+
+<span class="comment"># pfSense cria regra de firewall automaticamente
+# Testar acesso externo após salvar</span>`,
+            alert: { type: "alert-blue", text: "Backup ANTES de qualquer mudança. Diagnostics > Backup & Restore > Download XML. Regra sem exceção." }
+          }
+        ]
+      }
+    ]
+  },
+
+  quiz: {
+    label: "🧠 Quiz",
+    sections: [
+      {
+        title: "⚡ Teste Rápido — LVM e Permissões",
+        quiz: true,
+        questions: [
+          {
+            q: "Você adiciona um disco novo a um servidor ligado. O lsblk não mostra o disco. O que você faz?",
+            opts: [
+              "Reiniciar o servidor",
+              "Rodar: for host in /sys/class/scsi_host/host*; do echo '- - -' > $host/scan; done",
+              "Rodar pvcreate diretamente no disco",
+              "Formatar o disco pelo VMware"
+            ],
+            correct: 1,
+            feedback: "✓ O rescan SCSI força o kernel a descobrir o hardware sem reiniciar. Reiniciar servidor em produção causa downtime e cliente parado."
+          },
+          {
+            q: "Qual é a ordem CORRETA para criar um novo LVM?",
+            opts: [
+              "vgcreate → pvcreate → lvcreate → mkfs",
+              "mkfs → lvcreate → vgcreate → pvcreate",
+              "pvcreate → vgcreate → lvcreate → mkfs",
+              "lvcreate → pvcreate → vgcreate → mkfs"
+            ],
+            correct: 2,
+            feedback: "✓ pv → vg → lv → mkfs. Pensa: Cartório → Fazenda → Lote → Prédio. Sempre essa ordem."
+          },
+          {
+            q: "Você editou o /etc/fstab. O que você DEVE fazer antes de reiniciar?",
+            opts: [
+              "Nada, está pronto",
+              "Rodar df -h para verificar",
+              "Rodar mount -a para testar o arquivo",
+              "Rodar lsblk para listar discos"
+            ],
+            correct: 2,
+            feedback: "✓ mount -a lê o fstab e testa. Se der erro você corrige agora. Se não corrigir, o servidor não sobe no próximo reboot."
+          },
+          {
+            q: "Um usuário reclama que não consegue salvar arquivos no compartilhamento Samba. Você verifica e o usuário está na share [winthor]. Por quê não consegue salvar?",
+            opts: [
+              "O Samba está parado",
+              "A senha do usuário está errada",
+              "O [winthor] é somente leitura — é o comportamento correto",
+              "O /sistema não tem permissão"
+            ],
+            correct: 2,
+            feedback: "✓ [winthor] tem read only = yes. É o comportamento esperado. Usuários comuns não devem poder escrever. Se TI precisa escrever, usa o [adm] com credencial admwinthor."
+          },
+          {
+            q: "chmod 775 em um diretório significa:",
+            opts: [
+              "Só o dono pode ler",
+              "Dono e grupo têm acesso total, outros só lêem e executam",
+              "Todos têm acesso total",
+              "Ninguém tem acesso"
+            ],
+            correct: 1,
+            feedback: "✓ 7=dono tudo, 7=grupo tudo, 5=outros só leem. Padrão para diretórios de ERP e banco Oracle."
+          }
+        ]
+      },
+      {
+        title: "🔥 Teste pfSense",
+        quiz: true,
+        questions: [
+          {
+            q: "VPN IPsec entre dois pfSense não sobe. Qual é a causa mais provável?",
+            opts: [
+              "Porta 1194 fechada",
+              "Pre-Shared Key diferente nos dois lados",
+              "OpenVPN não instalado",
+              "Disco cheio no pfSense"
+            ],
+            correct: 1,
+            feedback: "✓ PSK diferente é a causa #1 de falha no IPsec. Sempre compare Fase 1 e Fase 2 dos dois lados linha a linha."
+          },
+          {
+            q: "Regras de firewall no pfSense são avaliadas:",
+            opts: [
+              "Aleatoriamente",
+              "Da mais específica para a mais genérica",
+              "De cima para baixo, primeira que casar é aplicada",
+              "De baixo para cima"
+            ],
+            correct: 2,
+            feedback: "✓ Top-down, first match. Se bloqueio está ABAIXO da liberação, nunca vai rodar. Regras de bloqueio ficam ACIMA das de liberação."
+          }
+        ]
+      }
+    ]
+  },
+
+  lab: {
+    label: "✅ Lab Checklist",
+    sections: [
+      {
+        title: "✅ Lab 04 — Oracle Linux",
+        checklist: [
+          "VM criada no VMware Workstation",
+          "ISO Oracle Linux 7.9 baixada e montada",
+          "SO instalado (idioma PT-BR, rede, hostname, senha root: summer01)",
+          "SELinux desabilitado (setenforce 0 + /etc/selinux/config)",
+          "Firewall desabilitado (firewalld)",
+          "NetworkManager desabilitado",
+          "IPv6 desabilitado via sysctl.conf",
+          "SSHD configurado (GSSAPIAuthentication, UseDNS no)",
+          "Repositório EPEL instalado",
+          "Pacotes de sistema instalados (openvpn, vim, tmux, nload...)",
+          "Pacotes essenciais instalados (samba4, figlet, git, iotop...)",
+          "Libs de compatibilidade Oracle instaladas",
+          "Oracle preinstall instalado (versão 19c)",
+          "/etc/hosts configurado com hostname do servidor",
+          ".bash_profile do usuário oracle configurado (PATH Oracle)",
+          "Estrutura /db/backup criada com subpastas",
+          "/u01 criado com permissões oracle:oinstall 775",
+          "/mnt/backup /mnt/backup_check /mnt/backup_rman criados",
+          "yum -y update executado",
+          "Samba configurado com 3 paths (winthor, adm, ccw)",
+          "Serviços smb e nmb iniciados e habilitados",
+          "VPN OpenVPN configurada e habilitada",
+          "Banner Figlet + 2Com Consulting no /etc/motd",
+          "Discos extras adicionados (5GB e 8GB)",
+          "/ expandido com disco 5GB via LVM",
+          "/u01 criado com disco 8GB via LVM",
+          "fstab atualizado e mount -a validado"
+        ]
+      },
+      {
+        title: "✅ Lab 06 — pfSense",
+        checklist: [
+          "2x VMs pfSense 2.7.2 criadas (Ambiente A e B)",
+          "2x VMs Linux criadas e conectadas à LAN de cada pfSense",
+          "Acesso WebGUI funcionando nos dois pfSense",
+          "Configuração inicial: IP, senha admin, timezone",
+          "Pacotes instalados: arping, Cron, FTP_Client_Proxy",
+          "Pacotes instalados: Lightsquid, nmap, openvpn-client-export",
+          "Pacotes instalados: pfBlockerNG, squid, squidGuard",
+          "Pacotes instalados: System_Patches, Open-VM-Tools",
+          "Hostname e domínio padronizados (nomenclatura 2com)",
+          "DHCP Server configurado para LAN",
+          "DNS Forwarder configurado",
+          "FTP Client Proxy configurado",
+          "Vinculação IP/MAC criada para VMs Linux",
+          "OpenVPN Remote Access criado (Client-to-Server)",
+          "Perfil .ovpn exportado e testado",
+          "Regra: cliente VPN acessa APENAS VM Linux",
+          "OpenVPN SSL/TLS Site-to-Site entre A e B",
+          "Comunicação LAN-a-LAN validada",
+          "OpenVPN S2S desativado",
+          "IPsec Site-to-Site configurado entre A e B",
+          "Comunicação LAN-a-LAN via IPsec validada"
+        ]
+      }
+    ]
+  }
+};
+
+const TABS_ORDER = ['lvm','permissoes','samba','pfsense','quiz','lab'];
+let active = 'lvm';
+let checkedItems = {};
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = TABS_ORDER.map(k =>
+    `<button class="tab ${k===active?'active':''}" onclick="setTab('${k}')">${DATA[k].label}</button>`
+  ).join('');
+}
+
+function setTab(t) {
+  active = t;
+  document.getElementById('search').value = '';
+  renderTabs();
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleCheck(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('done');
+  checkedItems[id] = el.classList.contains('done');
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.chk-item');
+  const done = document.querySelectorAll('.chk-item.done');
+  const pct = all.length ? Math.round(done.length/all.length*100) : 0;
+  const fill = document.getElementById('pfill');
+  const pctEl = document.getElementById('ppct');
+  const lbl = document.getElementById('plbl');
+  if(fill) fill.style.width = pct+'%';
+  if(pctEl) pctEl.textContent = pct+'%';
+  if(lbl) lbl.textContent = `${done.length} de ${all.length} itens`;
+}
+
+function answerQuiz(qid, idx, correct, feedback) {
+  const qEl = document.getElementById(qid);
+  const opts = qEl.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('answered'));
+  opts[idx].classList.add(idx===correct ? 'correct' : 'wrong');
+  if(idx!==correct) opts[correct].classList.add('correct');
+  const fb = document.getElementById(qid+'_fb');
+  fb.style.display = 'block';
+  fb.className = 'quiz-feedback ' + (idx===correct ? 'feedback-correct' : 'feedback-wrong');
+  fb.textContent = idx===correct ? feedback : '✗ Não foi dessa vez. ' + feedback;
+}
+
+function fmtCode(s) {
+  return s.replace(/^(#.*)$/gm,'<span class="comment">$1</span>');
+}
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const tab = DATA[active];
+  let html = '';
+
+  tab.sections.forEach((sec, si) => {
+    let secHtml = '';
+
+    if(sec.quiz) {
+      sec.questions.forEach((qst, qi) => {
+        const qid = `q_${active}_${si}_${qi}`;
+        const matches = !q || qst.q.toLowerCase().includes(q) || qst.opts.join(' ').toLowerCase().includes(q);
+        if(!matches) return;
+        secHtml += `<div class="quiz-section">
+          <div class="quiz-q">${qst.q}</div>
+          <div class="quiz-options" id="${qid}">
+            ${qst.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz('${qid}',${i},${qst.correct},'${qst.feedback.replace(/'/g,"\\'")}')"> ${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+          </div>
+          <div id="${qid}_fb" class="quiz-feedback"></div>
+        </div>`;
+      });
+    } else if(sec.checklist) {
+      let chkHtml = '<div class="progress-bar-wrap"><span class="progress-label" id="plbl">0 itens</span><div class="progress-track"><div class="progress-fill" id="pfill" style="width:0%"></div></div><span class="progress-pct" id="ppct">0%</span></div>';
+      sec.checklist.forEach((item, ci) => {
+        const cid = `chk_${active}_${si}_${ci}`;
+        const isDone = checkedItems[cid] || false;
+        chkHtml += `<div class="chk-item ${isDone?'done':''}" id="${cid}" onclick="toggleCheck('${cid}')">
+          <div class="chk-box">${isDone?'✓':''}</div>
+          <span class="chk-text">${item}</span>
+        </div>`;
+      });
+      secHtml = chkHtml;
+    } else if(sec.cards) {
+      sec.cards.forEach((card, ci) => {
+        const id = `card_${active}_${si}_${ci}`;
+        const matches = !q ||
+          card.title.toLowerCase().includes(q) ||
+          (card.body||'').toLowerCase().includes(q) ||
+          (card.cmds||'').toLowerCase().includes(q) ||
+          (card.anchorMental||'').toLowerCase().includes(q);
+        if(!matches) return;
+
+        let body = '';
+        if(card.anchorMental) body += `<div class="anchor-box ${card.anchorClass2}">💡 ${card.anchorMental}</div>`;
+        if(card.body) body += `<div class="body-text" style="margin-top:10px">${card.body}</div>`;
+        if(card.cmds) body += `<div class="cmd-label">comandos</div><div class="code-block">${card.cmds}</div>`;
+        if(card.alert) body += `<div class="alert ${card.alert.type}">${card.alert.text}</div>`;
+
+        secHtml += `<div class="card" id="${id}" onclick="toggleCard('${id}')">
+          <div class="card-header">
+            <span class="card-icon">${card.icon}</span>
+            <span class="card-title">${card.title}</span>
+            <span class="card-anchor ${card.anchorClass}">${card.anchor}</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="card-body">${body}</div>
+        </div>`;
+      });
+    }
+
+    if(secHtml) {
+      html += `<div class="section">
+        <div class="section-title">${sec.title}</div>
+        ${secHtml}
+      </div>`;
+    }
+  });
+
+  if(!html) html = `<div class="empty">// nenhum resultado para "${q}"</div>`;
+  document.getElementById('content').innerHTML = html;
+  if(active==='lab') setTimeout(updateProgress, 50);
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrolltop').classList.toggle('show', window.scrollY > 300);
+});
+
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+
+function installApp() {
+  if(deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    });
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBtn').style.display = 'none';
+});
+
+renderTabs();
+render();
+</script>
+</body>
+</html>
